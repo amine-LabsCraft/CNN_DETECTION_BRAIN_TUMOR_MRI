@@ -1,0 +1,9 @@
+venv/
+env/
+__pycache__/
+*.pyc
+*.pkl
+*.h5
+*.pt
+.ipynb_checkpoints/
+.claude/
