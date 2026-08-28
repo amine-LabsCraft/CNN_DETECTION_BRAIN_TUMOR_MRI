@@ -512,9 +512,18 @@ Projet à usage **éducatif**. Dataset Kaggle : [Brain Tumor Classification MRI]
 
 ## 👤 Auteur
 
-**                                                  Amine Ait Ali**  
-Data & AI Engineer
+<div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
+<h3>Amine Ait Ali</h3>
+<p><strong>Data & AI Engineer</strong></p>
 
+<p>
+  <a href="https://github.com/amine-LabsCraft">
+    <img src="https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
+  <a href="https://amine-aitali-5752.netlify.app/">
+    <img src="https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio">
+  </a>
+</p>
+
+</div>
