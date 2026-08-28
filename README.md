@@ -508,3 +508,13 @@ Projet à usage **éducatif**. Dataset Kaggle : [Brain Tumor Classification MRI]
 ---
 
 > **BrainScan AI** · ResNet50 · 98.96 % accuracy · 4 classes · Educational use only
+
+
+## 👤 Auteur
+
+**Amine Ait Ali**  
+Data & AI Engineer
+
+[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
+[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
+
