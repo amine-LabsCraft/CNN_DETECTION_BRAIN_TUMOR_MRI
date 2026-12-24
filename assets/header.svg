@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="t d">
+  <title id="t">BrainScan AI</title>
+  <desc id="d">Coupe IRM stylisée balayée par une ligne de scan, avec une zone Grad-CAM qui apparaît.</desc>
+  <defs>
+    <radialGradient id="brain" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#aeb6c2"/><stop offset=".65" stop-color="#7d8694"/><stop offset="1" stop-color="#555e6c"/>
+    </radialGradient>
+    <radialGradient id="heat">
+      <stop offset="0" stop-color="#ff3b30"/><stop offset=".35" stop-color="#ff9f1a" stop-opacity=".95"/>
+      <stop offset=".62" stop-color="#ffe14d" stop-opacity=".7"/><stop offset=".82" stop-color="#35d0ba" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#2f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35d0ba" stop-opacity="0"/><stop offset="1" stop-color="#35d0ba" stop-opacity=".45"/>
+    </linearGradient>
+    <clipPath id="head"><ellipse rx="122" ry="146"/></clipPath>
+    <g id="half">
+      <path d="M2.5-122C44-134 90-102 103-50 112-14 108 34 88 76 68 112 36 132 2.5 130Z" fill="url(#brain)"/>
+      <g fill="none" stroke="#3c4452" stroke-width="5" stroke-linecap="round">
+        <path d="M36-116C34-96 48-88 44-70"/><path d="M70-94C60-80 66-68 54-58"/>
+        <path d="M95-50C78-50 76-36 60-38"/><path d="M103-8C86-14 80 2 64-4"/>
+        <path d="M100 32C84 24 78 38 64 30"/><path d="M84 72C74 58 62 66 54 54"/>
+        <path d="M54 104C52 88 40 90 40 74"/><path d="M22 124C24 108 16 100 20 88"/>
+      </g>
+      <path d="M2-40C18-54 34-44 30-28 26-12 14-10 14 6 15 22 30 30 27 46 20 56 6 44 2 24Z" fill="#141a26"/>
+    </g>
+    <style>
+      .sans{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+      .mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:15px;fill:#8d99ab}
+      .scan{animation:scan 7s cubic-bezier(.45,0,.55,1) infinite}
+      .heat{animation:heat 7s ease-out infinite}
+      .hit{animation:hit 7s ease-out infinite}
+      @keyframes scan{0%{transform:translateY(-240px)}48%{transform:translateY(150px)}49%,100%{transform:translateY(260px)}}
+      @keyframes heat{0%,22%{opacity:0}38%,90%{opacity:1}100%{opacity:0}}
+      @keyframes hit{0%,44%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+      @media (prefers-reduced-motion:reduce){.scan,.heat,.hit{animation:none}.scan{opacity:0}}
+    </style>
+  </defs>
+  <rect width="1200" height="340" rx="14" fill="#0b0f17"/>
+
+  <text class="sans" x="60" y="148" font-size="74" font-weight="700" fill="#f3f6fa" letter-spacing="-1.5">BrainScan AI</text>
+  <text class="sans" x="63" y="192" font-size="24" fill="#b9c3d1">Classification de tumeurs cérébrales par IRM</text>
+
+  <g class="sans" font-size="20" fill="#8d99ab">
+    <text x="63" y="252">Glioma</text><text x="163" y="252">Meningioma</text>
+    <text x="307" y="252">No Tumor</text><text x="427" y="252">Pituitary</text>
+    <g class="hit"><text x="63" y="252" fill="#ffb454">Glioma</text><rect x="63" y="262" width="62" height="3" rx="1.5" fill="#ffb454"/></g>
+  </g>
+
+  <text class="mono" x="740" y="42">ResNet50</text>
+  <text class="mono" x="740" y="312">224 × 224</text>
+  <text class="mono" x="1160" y="42" text-anchor="end">Grad-CAM</text>
+  <text class="mono" x="1160" y="312" text-anchor="end">acc. 98.96 %</text>
+
+  <g transform="translate(950 170)">
+    <ellipse rx="122" ry="146" fill="#141a26" stroke="#d5dbe4" stroke-width="7"/>
+    <use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+    <g class="heat"><ellipse cx="58" cy="-40" rx="46" ry="42" fill="url(#heat)"/></g>
+    <g clip-path="url(#head)"><g class="scan">
+      <rect x="-130" y="-70" width="260" height="70" fill="url(#trail)"/>
+      <rect x="-130" y="-2" width="260" height="3" fill="#7ff0df"/>
+    </g></g>
+    <g class="hit" fill="none" stroke="#ffb454" stroke-width="3">
+      <path d="M8-76V-90H22M94-90H108V-76M108-4V10H94M22 10H8V-4"/>
+      <path d="M108-40H146" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

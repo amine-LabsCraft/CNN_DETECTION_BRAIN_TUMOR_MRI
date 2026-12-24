@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" role="img" aria-labelledby="t d">
+  <title id="t">Signé Amine Ait Ali, licence MIT</title>
+  <desc id="d">Tracés EEG animés de part et d'autre de la signature, avec un tampon MIT.</desc>
+  <defs><style>
+    .sans{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+    .eeg{fill:none;stroke:#35d0ba;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;animation:draw 8s linear infinite backwards}
+    .stamp{transform-box:fill-box;transform-origin:center;animation:stamp 8s ease-out infinite}
+    @keyframes draw{0%{stroke-dashoffset:1}35%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+    @keyframes stamp{0%,38%{opacity:0;transform:scale(1.7)}43%,92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+    @media (prefers-reduced-motion:reduce){.eeg,.stamp{animation:none}}
+  </style></defs>
+  <rect width="1200" height="220" rx="14" fill="#0b0f17"/>
+  <path class="eeg" style="animation-delay:0s" pathLength="1" d="M40 70.0L47 68.7L54 61.9L66 58.9L78 55.0L90 58.7L97 67.2L104 58.3L116 66.3L128 50.3L135 77.1L147 95.2L159 75.0L166 98.0L173 73.4L180 57.4L187 72.4L199 58.5L211 51.1L223 74.1L230 62.7L242 81.6L254 47.2L261 69.8L273 66.7L282 68.5L291 64.6L298 80.6L310 78.3L317 71.9L329 69.9L338 71.4L340 70.0"/><path class="eeg" style="animation-delay:0.25s" pathLength="1" d="M40 115.0L47 112.5L56 111.3L65 110.1L74 113.7L86 106.5L98 116.7L107 111.1L116 117.5L128 123.3L135 124.8L144 114.2L156 101.6L168 121.3L180 117.5L192 125.3L201 121.9L213 110.2L222 110.5L234 103.5L241 106.8L250 104.6L257 112.2L266 104.2L275 112.6L284 123.6L293 122.4L302 118.7L311 117.8L320 120.7L327 111.0L334 113.4L340 115.0"/><path class="eeg" style="animation-delay:0.5s" pathLength="1" d="M40 155.0L52 150.6L61 145.5L70 155.8L82 156.9L89 161.0L101 170.8L113 161.8L120 153.3L132 167.7L141 150.5L150 137.0L162 150.3L169 134.5L176 152.2L183 147.3L190 135.9L202 138.3L209 176.3L221 132.9L228 160.2L235 161.0L244 159.4L253 139.3L262 174.6L271 154.3L280 140.5L287 163.2L299 148.3L311 147.1L318 149.2L330 153.3L340 155.0"/><path class="eeg" style="animation-delay:0.9s" pathLength="1" d="M860 70.0L867 73.2L876 79.8L883 75.0L892 70.6L899 65.0L906 71.2L918 62.7L925 75.1L932 84.6L941 82.1L948 54.3L957 62.1L964 97.3L973 68.4L980 81.2L989 66.9L1001 99.2L1010 44.8L1017 53.6L1024 60.3L1033 77.3L1045 89.6L1054 93.0L1063 86.3L1070 87.7L1077 90.9L1089 81.9L1098 87.3L1107 81.8L1116 54.8L1128 66.8L1137 76.2L1144 74.6L1151 77.2L1158 67.9L1160 70.0"/><path class="eeg" style="animation-delay:1.15s" pathLength="1" d="M860 115.0L867 115.7L879 120.8L891 122.1L898 115.9L905 105.5L917 118.4L929 121.2L936 113.3L943 123.9L950 101.7L957 109.0L964 122.8L973 107.6L982 125.4L989 127.9L998 127.7L1010 117.7L1022 112.5L1034 103.4L1041 115.7L1048 126.4L1055 118.2L1062 105.5L1071 118.3L1078 116.5L1087 119.7L1099 116.3L1106 123.4L1113 109.9L1122 106.7L1129 115.1L1141 109.3L1148 114.5L1160 115.0"/><path class="eeg" style="animation-delay:1.4s" pathLength="1" d="M860 155.0L872 155.2L884 150.4L896 155.9L905 155.2L912 161.4L921 169.9L928 167.6L935 151.7L944 152.6L951 162.3L960 136.2L972 146.0L979 173.5L986 175.7L998 162.7L1005 143.2L1012 177.4L1019 166.8L1026 150.2L1035 139.1L1047 170.2L1054 164.3L1066 150.9L1075 142.4L1084 139.0L1093 137.3L1105 153.6L1117 141.0L1126 155.4L1135 155.3L1142 148.2L1149 161.2L1156 152.0L1160 155.0"/>
+  <text class="sans" x="560" y="80" text-anchor="middle" font-size="18" fill="#8d99ab">Conçu et signé par</text>
+  <text class="sans" x="560" y="128" text-anchor="middle" font-size="46" font-weight="700" fill="#f3f6fa" letter-spacing="-.8">Amine Ait Ali</text>
+  <text class="sans" x="560" y="162" text-anchor="middle" font-size="18" fill="#b9c3d1">Data &amp; AI Engineer</text>
+  <g transform="translate(775 112) rotate(-12)"><g class="stamp" fill="none" stroke="#ffb454">
+    <rect x="-52" y="-34" width="104" height="68" rx="8" stroke-width="4"/>
+    <text class="sans" y="5" text-anchor="middle" font-size="32" font-weight="700" fill="#ffb454" stroke="none">MIT</text>
+    <text class="sans" y="23" text-anchor="middle" font-size="13" fill="#ffb454" stroke="none">code libre</text>
+  </g></g>
+</svg>

@@ -1,3 +1,7 @@
+<div align="center">
+
+<img src="assets/header.svg" alt="BrainScan AI : une coupe IRM balayée par un scan, avec une zone Grad-CAM" width="100%">
+
 # 🧠 BrainScan AI — Détection et classification de tumeurs cérébrales
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.11-EE4C2C?logo=pytorch)](https://pytorch.org/)
@@ -6,7 +10,11 @@
 [![Tests](https://img.shields.io/badge/Tests-17%20passed-2ED573)](.)
 [![Accuracy](https://img.shields.io/badge/Accuracy-98.96%25-2ED573)](.)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)](.)
-[![License](https://img.shields.io/badge/License-Educational-blue)](.)
+[![Licence MIT](https://img.shields.io/badge/Licence-MIT-FFB454)](LICENSE)
+
+**[⚡ Lancer](#-démarrage-en-1-commande) · [🔬 Le trajet d'une IRM](#-le-trajet-dune-irm) · [🎯 Résultats](#-résultats-par-classe) · [🔌 API](#-api-fastapi--endpoints) · [🐳 Docker](#-docker) · [📚 Docs](#-documentation-par-dossier) · [🩻 Auteur et licence](#-compte-rendu-final)**
+
+</div>
 
 > Système complet d'IA médicale : **classification de tumeurs cérébrales par IRM** via ResNet50 (transfer learning).
 > 98.96 % d'accuracy sur 1 054 images de test, avec interface web moderne, API FastAPI, Grad-CAM, **22 statistiques modulaires**, et déploiement Docker.
@@ -27,7 +35,49 @@ python start.py
 
 ---
 
+## 🔬 Le trajet d'une IRM
+
+```mermaid
+flowchart LR
+    A["🩻 Image IRM"] --> B["Resize 256<br/>CenterCrop 224<br/>Normalisation ImageNet"]
+    B --> C["🧠 ResNet50<br/>transfer learning"]
+    C --> D["Tête Dense<br/>2048 → 512 → 4"]
+    D --> E{"Classe prédite"}
+    E --> F["Glioma"]
+    E --> G["Meningioma"]
+    E --> H["No Tumor"]
+    E --> I["Pituitary"]
+    C -. "layer4" .-> J["🔥 Grad-CAM<br/>où le modèle a regardé"]
+```
+
+---
+
+## 🎯 Résultats par classe
+
+Sur les **1 054 images** du jeu de test, le modèle se trompe **11 fois**.
+
+| Classe | Précision | Rappel | F1-score | Images |
+|---|---|---|---|---|
+| **Glioma** | 99.58 % | 97.94 % | 98.76 % | 243 |
+| **Meningioma** | 97.60 % | 98.79 % | 98.19 % | 247 |
+| **No Tumor** | 99.67 % | 99.67 % | 99.67 % | 300 |
+| **Pituitary** | 98.87 % | 99.24 % | 99.05 % | 264 |
+
+<details>
+<summary><b>👀 Voir la matrice de confusion</b></summary>
+
+<p align="center"><img src="results/confusion_matrix.png" alt="Matrice de confusion sur les 1 054 images de test" width="620"></p>
+
+</details>
+
+Source : [`results/evaluation_summary.txt`](results/evaluation_summary.txt)
+
+---
+
 ## 📁 Architecture du projet
+
+<details>
+<summary><b>🗂️ Déplier l'arborescence complète</b></summary>
 
 ```
 mri_brain_tumor-main/
@@ -120,6 +170,10 @@ mri_brain_tumor-main/
 │   ├── workflows/ci.yml                           Pipeline lint → test → docker
 │   └── README.md
 │
+├── 🎬 assets/                                     Bannières SVG animées du README
+│
+├── 📜 LICENSE                                     Licence MIT
+│
 ├── ⚙️ CONFIGURATION
 │   ├── .env.example                               Template config (CORS, API_KEY, RATE_LIMIT…)
 │   ├── config.json                                Métadonnées projet (classes, paths)
@@ -139,6 +193,8 @@ mri_brain_tumor-main/
 │
 └── 🔬 venv/                                       Environnement virtuel Python
 ```
+
+</details>
 
 ---
 
@@ -166,7 +222,7 @@ venv\Scripts\pip install -r requirements-dev.txt
 | 🟢 **Windows simple** | Double-clic sur `start.bat` | Ouvre 2 fenêtres + navigateur |
 | 🔵 **Cross-platform** | `python start.py` | Lanceur intelligent unifié (recommandé) |
 | 🐳 **Docker** | `docker compose up` | API + Nginx en containers |
-| 🟡 **Manuel** | Voir [Lancement manuel](#-lancement-manuel) | Contrôle séparé de chaque service |
+| 🟡 **Manuel** | Voir [Lancement manuel](#️-lancement-manuel) | Contrôle séparé de chaque service |
 
 `start.py` détecte les ports occupés, attend que l'API soit prête, ouvre le navigateur, et tue proprement les 2 serveurs avec `Ctrl+C`.
 
@@ -307,7 +363,10 @@ venv\Scripts\python.exe dataset_stats\run.py --category image          # 9 figur
 venv\Scripts\python.exe dataset_stats\run.py --filter training         # match titre/nom
 ```
 
-**Structure des sorties** (organisée automatiquement par catégorie) :
+Les sorties sont rangées automatiquement par catégorie :
+
+<details>
+<summary><b>📂 Déplier la structure des sorties</b></summary>
 
 ```
 dataset_stats/outputs/
@@ -320,6 +379,8 @@ dataset_stats/outputs/
 ├── data/           (22 JSON, même structure miroir)
 └── summary.json    (agrégat de tous les runs)
 ```
+
+</details>
 
 📚 Doc complète : [`dataset_stats/README.md`](dataset_stats/README.md)
 
@@ -376,6 +437,9 @@ Documentation interactive Swagger : `http://localhost:8000/docs`
 
 ## ⚙️ Lancement manuel
 
+<details>
+<summary><b>🖥️ Déplier les commandes, service par service</b></summary>
+
 Si vous préférez contrôler chaque service séparément :
 
 ```bash
@@ -389,6 +453,8 @@ python -m http.server 3000
 # Terminal 3 (optionnel) — Streamlit
 venv\Scripts\python.exe -m streamlit run streamlit_app\app.py
 ```
+
+</details>
 
 ---
 
@@ -417,6 +483,9 @@ pre-commit install
 
 Chaque dossier dispose de son propre README **détaillé** :
 
+<details>
+<summary><b>📖 Déplier la table des READMEs</b></summary>
+
 | Dossier | README | Contenu |
 |---|---|---|
 | 📡 **api/** | [api/README.md](api/README.md) | FastAPI · 7 endpoints · Grad-CAM PyTorch · cache MD5 |
@@ -436,9 +505,14 @@ Chaque dossier dispose de son propre README **détaillé** :
 | 📚 **docs/** | [docs/README.md](docs/README.md) | Guides historiques par phase |
 | 🤖 **.github/** | [.github/README.md](.github/README.md) | CI/CD GitHub Actions |
 
+</details>
+
 ---
 
 ## 🛠 Stack technique
+
+<details>
+<summary><b>🧰 Déplier la stack complète</b></summary>
 
 | Catégorie | Technologies |
 |---|---|
@@ -453,9 +527,14 @@ Chaque dossier dispose de son propre README **détaillé** :
 | **Container** | Docker multi-stage · docker compose · Nginx |
 | **CI/CD** | GitHub Actions · pre-commit |
 
+</details>
+
 ---
 
 ## 📦 Outputs générés
+
+<details>
+<summary><b>🗃️ Déplier la liste des fichiers générés</b></summary>
 
 ```
 logs/
@@ -473,6 +552,8 @@ dataset_stats/outputs/
 ├── data/{overview,image,training,evaluation,errors}/*.json    ← 22 JSON même structure
 └── summary.json                                               ← agrégat de tous les runs
 ```
+
+</details>
 
 ---
 
@@ -501,29 +582,28 @@ dataset_stats/outputs/
 
 ---
 
-## 📜 Licence
-
-Projet à usage **éducatif**. Dataset Kaggle : [Brain Tumor Classification MRI](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri).
-
----
-
-> **BrainScan AI** · ResNet50 · 98.96 % accuracy · 4 classes · Educational use only
-
-
-## 👤 Auteur
+## 🩻 Compte rendu final
 
 <div align="center">
 
-<h3>Amine Ait Ali</h3>
-<p><strong>Data & AI Engineer</strong></p>
+<img src="assets/signature.svg" alt="Conçu et signé par Amine Ait Ali, Data &amp; AI Engineer. Tampon : licence MIT." width="100%">
 
-<p>
-  <a href="https://github.com/amine-LabsCraft">
-    <img src="https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=for-the-badge&logo=github" alt="GitHub">
-  </a>
-  <a href="https://amine-aitali-5752.netlify.app/">
-    <img src="https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio">
-  </a>
-</p>
+<br>
+
+| 🔎 Examen | 📝 Conclusion |
+|:---|:---|
+| **Sujet** | BrainScan AI · ResNet50 · 4 classes · 98.96 % d'accuracy |
+| **Auteur** | **Amine Ait Ali**, Data & AI Engineer |
+| **Où le trouver** | [GitHub](https://github.com/amine-LabsCraft) · [portfolio](https://amine-aitali-5752.netlify.app/) |
+| **Ordonnance** | Projet sous [licence MIT](LICENSE) : utilisez, modifiez, partagez, en gardant la notice de copyright |
+| **Données** | [Brain Tumor Classification MRI](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri) (Kaggle), selon les conditions de sa page |
+
+<br>
+
+<a href="https://github.com/amine-LabsCraft"><img src="https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=for-the-badge&logo=github" alt="GitHub : amine-LabsCraft"></a>
+<a href="https://amine-aitali-5752.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-Amine_Ait_Ali-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio d'Amine Ait Ali"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-FFB454?style=for-the-badge" alt="Licence MIT"></a>
+
+<sub>Fin de l'examen. Le modèle a bien regardé, à vous de jouer 🧠</sub>
 
 </div>
